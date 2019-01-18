@@ -1,4 +1,4 @@
-# API
+# evstore API
 If you want some ready-to-use sample data to try out the API, just run the test suites once. It will populate the service collections and a few sample collections with a few thousand records - enough to try out all possible parameter combinations for the API calls described below.
 
 _evstore_'s API is divided into two main categories:
