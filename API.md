@@ -90,16 +90,28 @@ Only _write_ methods are defined in this category, since a _read_ of the latest 
 **Summary:** Get event logs (path param in query).
 
 **Description:** Returns event logs for nodes matching the given path pattern.
+Four parameters are especially important as they dictate the scope of documents to be picked for the log, as well as the structure of the final result set. These are:
+
+1. **path:** Can have one of the following four patterns, each selecting a particular scope to scan. These are defined as follows:
+    1. `/` - **The root path**. This tells the log builder to basically pick everything - the entire database for logging - every user-defined collection and every node (existing and deleted) therein.
+    1. `/g/*` - **Named Graph**. A path that starts with `/g/` followed by a valid selector for named graphs within the database. The selector (`*`) can be any pattern supported by [minimatch](https://realguess.net/2014/07/05/extended-pattern-matching/) (extglob, globstar, brace expansion and any valid combinations thereof).
+    1. `/c/*` - **Collection**. A path that starts with `/c/` followed by a valid selector for collections within the database. The selector (`*`) can be any pattern supported by minimatch.
+    1. `/ng/*` - **Node Glob**. A path that starts with `/ng/` followed by a valid selector for node **ids** within the database. The selector (`*`) can be any pattern supported by minimatch.
+    1. `/n/*` - **Node Brace**. A path that starts with `/n/` followed by a valid selector for node **ids** within the database. The selector (`*`) is restricted to [brace expansion patterns](https://www.npmjs.com/package/brace-expansion) only. This is much faster than a node glob scan, and should be the preferred node selection pattern wherever possible.
+
+1. **groupBy:** If specified, must be one of `[collection, node, event]`. When not specified, the results are returned ungrouped, i.e. every individual event matching the given search parameters is returned as an individual record. When specified, events are grouped by either their corresponding _node collection_ or _node id_ or the _event type (created/updated/deleted)_.
+1. **countsOnly:** Only works when `groupBy` is specified. When set to a truthy value, this will aggregate the total count of events within each group, rather than returning the grouped events themselves.
+1. **sortType:** The sort order of records in the result set, sorted by `event.ctime` or aggregated `total`. For grouped, non-aggregated results, the sort order works on each group's respective contents. The groups themselves, when present, are always sorted in natural ascending order.
 
 **Parameters**
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | since | query | The unix timestamp (sec) starting from which to return events. Precision: 10μs. Example: since=1547560124.43204 | No | number |
-| until | query | The unix timestamp (sec) until which to return events. Precision: 10μs. Example: since=1547560124.43204 | No | number |
+| until | query | The unix timestamp (sec) until which to return events. Precision: 10μs. Example: until=1547572124.23412 | No | number |
 | skip | query | The number records to skip/omit from the result set, starting from the first. Falsey or missing implies none. | No | integer |
 | limit | query | The number records to keep in the result set, starting from "skip"/0. Falsey or missing implies all. | No | integer |
-| sortType | query | The sort order of records in the result set, sorted by "event.ctime" or aggregated "total". For grouped, non-aggregated results, the sort order works on each group's respective contents. The groups themselves, when present, are always sorted in natural ascending order. | No | string |
+| sortType | query | The sort order of records in the result set, sorted by `event.ctime` or aggregated `total`. | No | string |
 | groupBy | query | The parameter on which to group records in the result set. | No | string |
 | countsOnly | query | If "groupBy" is specified, this parameter determines whether to return aggregated event totals (countsOnly=true), or entire event lists per group (countsOnly=false). | No | boolean |
 | path | query | The path pattern to pick nodes whose logs should be returned. | No | string |
@@ -121,13 +133,13 @@ Only _write_ methods are defined in this category, since a _read_ of the latest 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | since | query | The unix timestamp (sec) starting from which to return events. Precision: 10μs. Example: since=1547560124.43204 | No | number |
-| until | query | The unix timestamp (sec) until which to return events. Precision: 10μs. Example: since=1547560124.43204 | No | number |
+| until | query | The unix timestamp (sec) until which to return events. Precision: 10μs. Example: until=1547572124.23412 | No | number |
 | skip | query | The number records to skip/omit from the result set, starting from the first. Falsey or missing implies none. | No | integer |
 | limit | query | The number records to keep in the result set, starting from "skip"/0. Falsey or missing implies all. | No | integer |
-| sortType | query | The sort order of records in the result set, sorted by "event.ctime" or aggregated "total". For grouped, non-aggregated results, the sort order works on each group's respective contents. The groups themselves, when present, are always sorted in natural ascending order. | No | string |
+| sortType | query | The sort order of records in the result set, sorted by `event.ctime` or aggregated `total`. | No | string |
 | groupBy | query | The parameter on which to group records in the result set. | No | string |
 | countsOnly | query | If "groupBy" is specified, this parameter determines whether to return aggregated event totals (countsOnly=true), or entire event lists per group (countsOnly=false). | No | boolean |
-| body | body | The path pattern to pick nodes whose logs should be returned. | No | object |
+| body | body | The path pattern to pick nodes whose logs should be returned (e.g. `{"path": "/c/*raw_data*"}`). | No | object |
 
 **Responses**
 
