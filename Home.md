@@ -1,6 +1,6 @@
 Welcome to the _evstore_ wiki!
 
-Please see the project [README](/blob/master/README.md) for a quick primer. Detailed docs are in the making, which will cover the following topics in depth:
+Please see the project [README](../../blob/master/README.md) for a quick primer. Detailed docs are in the making, which will cover the following topics in depth:
 
 1. Use Cases and Applications
 1. Performance Tuning
@@ -14,4 +14,4 @@ Please see the project [README](/blob/master/README.md) for a quick primer. Deta
 1. Unit/Integration Testing
 1. Bechmarks
 
-In the meantime, the [API](/wiki/API) docs are ready, covering the currently built features and their contracts and usage.
+In the meantime, the [API](API) docs are ready, covering the currently built features and their contracts and usage.
