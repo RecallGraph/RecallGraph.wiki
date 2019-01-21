@@ -1,6 +1,6 @@
 Welcome to the _evstore_ wiki!
 
-Please see the project [README](../../blob/master/README.md) for a quick primer. Detailed docs are in the making, which will cover the following topics in depth:
+Please see the project [README](../../evstore/blob/master/README.md) for a quick primer. Detailed docs are in the making, which will cover the following topics in depth:
 
 1. Use Cases and Applications
 1. Performance Tuning
