@@ -4,7 +4,7 @@ If you want some ready-to-use sample data to try out the API, just run the test 
 _evstore_'s API is divided into two main categories:
 
 1. A document API that serves to write+commit documents. On the surface, its contract is very similar to what is offered by ArangoDB's core REST API, but under the covers, it does a lot more than just persist the supplied nodes.
-1. An event API that exposes the true power of the service - letting users _time-travel_ through the lifespan of individual nodes, whole collections, graphs or even the entire database. You can either view the history of, or rewind a node or group of nodes to any point of time in the history of their existence - even resurrecting deleted nodes if required.
+1. An event API that exposes the true power of the service - letting users _time-travel_ through the lifespan of individual nodes, whole collections, graphs or even the entire database. You can either view the history of (or rewind) a node or group of nodes to any point of time in the history of their existence - even resurrecting deleted nodes if required.
 
 ## Document
 The following document write methods are to be used when you want event information to be atomically committed along with the node. An alternative approach to each of the _auto-commit_ methods described herein, is to break the process down into two distinct steps:
@@ -83,6 +83,8 @@ Only _write_ methods are defined in this category, since a _read_ of the latest 
 | 200 | The replace call succeeded. | string |
 | 404 | The collection/document specified does not exist. | object |
 | 500 | The transaction failed. | object |
+
+##Event
 
 ### /event/log
 ---
