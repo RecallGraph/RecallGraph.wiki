@@ -84,7 +84,7 @@ Only _write_ methods are defined in this category, since a _read_ of the latest 
 | 404 | The collection/document specified does not exist. | object |
 | 500 | The transaction failed. | object |
 
-##Event
+## Event
 
 ### /event/log
 ---
