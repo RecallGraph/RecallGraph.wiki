@@ -12,6 +12,6 @@ Please see the project [README](../../evstore/blob/master/README.md) for a quick
     1. Complex Event Processing,
     1. Branching support
 1. Unit/Integration Testing
-1. Bechmarks
+1. Benchmarks
 
 In the meantime, the [API](API) docs are ready, covering the currently built features and their contracts and usage.
