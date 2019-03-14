@@ -92,15 +92,15 @@ Only _write_ methods are defined in this category, since a _read_ of the latest 
 | 500 | Default error response. | object |
 
 ##### ***PATCH***
-**Summary:** Replace a document or documents (vertex or edge).
+**Summary:** Update a document or documents (vertex or edge).
 
-**Description:** Replaces an existing document or documents and updates the tracking index.
+**Description:** Updates an existing document or documents and updates the tracking index.
 
 **Parameters**
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| collection | path | The collection into which to replace the document. | Yes | string |
+| collection | path | The collection into which to update the document. | Yes | string |
 | returnNew | query | Whether to return the newly updated object. Default `false` | No | boolean |
 | returnOld | query | Whether to return the old object. Default `false` | No | boolean |
 | silent | query | Whether to return anything in the response body. Default `false` | No | boolean |
@@ -113,10 +113,10 @@ Only _write_ methods are defined in this category, since a _read_ of the latest 
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | The replace call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully replaced. | string |
+| 200 | The update call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully updated. | string |
 | 400 | Invalid request body/params. Response body contains the error details. | object |
 | 404 | The specified collection does not exist. | object |
-| 412 | One or more documents could not be replaced (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body. | object |
+| 412 | One or more documents could not be updated (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body. | object |
 | 500 | Default error response. | object |
 
 ## Event

@@ -531,7 +531,7 @@
         parameters: 
           - 
             required: true
-            description: "The collection into which to replace the document."
+            description: "The collection into which to update the document."
             type: "string"
             name: "collection"
             in: "path"
@@ -620,8 +620,8 @@
                       additionalProperties: true
             name: "body"
             in: "body"
-        description: "Replaces an existing document or documents and updates the tracking index."
-        summary: "Replace a document or documents (vertex or edge)."
+        description: "Updates an existing document or documents and updates the tracking index."
+        summary: "Update a document or documents (vertex or edge)."
         tags: 
           - "Document"
         consumes: 
@@ -630,7 +630,7 @@
           200: 
             schema: 
               type: "string"
-            description: "The replace call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully replaced."
+            description: "The update call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully updated."
           400: 
             schema: 
               type: "object"
@@ -702,7 +702,7 @@
               additionalProperties: false
               required: 
                 - "error"
-            description: "One or more documents could not be replaced (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body."
+            description: "One or more documents could not be updated (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body."
           500: 
             description: "Default error response."
             schema: 
