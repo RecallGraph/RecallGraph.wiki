@@ -26,18 +26,19 @@ Only _write_ methods are defined in this category, since a _read_ of the latest 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | collection | path | The collection into which to add the document. | Yes | string |
-| returnNew | query | Whether to return the newly created object. | No | boolean |
-| silent | query | Whether to return anything in the response body. | No | boolean |
+| returnNew | query | Whether to return the newly updated object. Default `false` | No | boolean |
+| silent | query | Whether to return anything in the response body. Default `false` | No | boolean |
 | body | body | The JSON object/s to persist. | No |  |
 
 **Responses**
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | The create call succeeded. | string |
-| 404 | The collection specified does not exist. | object |
-| 409 | The specified key already exists. | object |
-| 500 | The transaction failed. | object |
+| 201 | The create call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully created. | string |
+| 400 | Invalid request body/params. Response body contains the error details. | object |
+| 404 | The specified collection does not exist. | object |
+| 412 | One or more documents could not be created (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body. | object |
+| 500 | Default error response. | object |
 
 ##### ***PUT***
 **Summary:** Replace a document or documents (vertex or edge).
@@ -49,18 +50,21 @@ Only _write_ methods are defined in this category, since a _read_ of the latest 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | collection | path | The collection into which to replace the document. | Yes | string |
-| returnNew | query | Whether to return the newly updated object. | No | boolean |
-| returnOld | query | Whether to return the old object. | No | boolean |
-| silent | query | Whether to return anything in the response body. | No | boolean |
+| returnNew | query | Whether to return the newly updated object. Default `false` | No | boolean |
+| returnOld | query | Whether to return the old object. Default `false` | No | boolean |
+| silent | query | Whether to return anything in the response body. Default `false` | No | boolean |
+| ignoreRevs | query | Whether to ignore a revision match before update. Default `true` | No | boolean |
 | body | body | The JSON object/s to persist. | No |  |
 
 **Responses**
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | The replace call succeeded. | string |
-| 404 | The collection/document specified does not exist. | object |
-| 500 | The transaction failed. | object |
+| 200 | The replace call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully replaced. | string |
+| 400 | Invalid request body/params. Response body contains the error details. | object |
+| 404 | The specified collection does not exist. | object |
+| 412 | One or more documents could not be replaced (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body. | object |
+| 500 | Default error response. | object |
 
 ##### ***DELETE***
 **Summary:** Remove a document or documents (vertex or edge).
@@ -72,17 +76,48 @@ Only _write_ methods are defined in this category, since a _read_ of the latest 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | collection | path | The collection from which to remove the document. | Yes | string |
-| returnOld | query | Whether to return the old object. | No | boolean |
-| silent | query | Whether to return anything in the response body. | No | boolean |
+| returnOld | query | Whether to return the old object. Default `false` | No | boolean |
+| silent | query | Whether to return anything in the response body. Default `false` | No | boolean |
+| ignoreRevs | query | Whether to ignore a revision match before delete. Default `true` | No | boolean |
 | body | body | The JSON object/s to delete. | No |  |
 
 **Responses**
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | The replace call succeeded. | string |
-| 404 | The collection/document specified does not exist. | object |
-| 500 | The transaction failed. | object |
+| 200 | The remove call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully removed. | string |
+| 400 | Invalid request body/params. Response body contains the error details. | object |
+| 404 | The specified collection does not exist. | object |
+| 412 | One or more documents could not be removed (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body. | object |
+| 500 | Default error response. | object |
+
+##### ***PATCH***
+**Summary:** Replace a document or documents (vertex or edge).
+
+**Description:** Replaces an existing document or documents and updates the tracking index.
+
+**Parameters**
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| collection | path | The collection into which to replace the document. | Yes | string |
+| returnNew | query | Whether to return the newly updated object. Default `false` | No | boolean |
+| returnOld | query | Whether to return the old object. Default `false` | No | boolean |
+| silent | query | Whether to return anything in the response body. Default `false` | No | boolean |
+| ignoreRevs | query | Whether to ignore a revision match before update. Default `true` | No | boolean |
+| keepNull | query | Whether to keep keys with null values. Default `true` | No | boolean |
+| mergeObjects | query | Whether to merge objects instead of replacing them. Default `true` | No | boolean |
+| body | body | The JSON object/s to persist. | No |  |
+
+**Responses**
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | The replace call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully replaced. | string |
+| 400 | Invalid request body/params. Response body contains the error details. | object |
+| 404 | The specified collection does not exist. | object |
+| 412 | One or more documents could not be replaced (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body. | object |
+| 500 | Default error response. | object |
 
 ## Event
 

@@ -15,14 +15,16 @@
             in: "path"
           - 
             required: false
-            description: "Whether to return the newly created object."
+            description: "Whether to return the newly updated object. Default `false`"
             type: "boolean"
+            default: false
             name: "returnNew"
             in: "query"
           - 
             required: false
-            description: "Whether to return anything in the response body."
+            description: "Whether to return anything in the response body. Default `false`"
             type: "boolean"
+            default: false
             name: "silent"
             in: "query"
           - 
@@ -58,14 +60,39 @@
             in: "body"
         description: "Creates a new document and adds it to the tracking index."
         summary: "Create a document (vertex or edge)."
-        tags: []
+        tags: 
+          - "Document"
         consumes: 
           - "application/json"
         responses: 
-          200: 
+          201: 
             schema: 
               type: "string"
-            description: "The create call succeeded."
+            description: "The create call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully created."
+          400: 
+            schema: 
+              type: "object"
+              properties: 
+                error: 
+                  enum: 
+                    - true
+                  type: 
+                    - "array"
+                    - "boolean"
+                    - "number"
+                    - "object"
+                    - "string"
+                    - "null"
+                errorNum: 
+                  type: "integer"
+                errorMessage: 
+                  type: "string"
+                code: 
+                  type: "integer"
+              additionalProperties: false
+              required: 
+                - "error"
+            description: "Invalid request body/params. Response body contains the error details."
           404: 
             schema: 
               type: "object"
@@ -89,8 +116,8 @@
               additionalProperties: false
               required: 
                 - "error"
-            description: "The collection specified does not exist."
-          409: 
+            description: "The specified collection does not exist."
+          412: 
             schema: 
               type: "object"
               properties: 
@@ -113,8 +140,9 @@
               additionalProperties: false
               required: 
                 - "error"
-            description: "The specified key already exists."
+            description: "One or more documents could not be created (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body."
           500: 
+            description: "Default error response."
             schema: 
               type: "object"
               properties: 
@@ -137,7 +165,6 @@
               additionalProperties: false
               required: 
                 - "error"
-            description: "The transaction failed."
         operationId: "insert"
       put: 
         produces: 
@@ -151,21 +178,31 @@
             in: "path"
           - 
             required: false
-            description: "Whether to return the newly updated object."
+            description: "Whether to return the newly updated object. Default `false`"
             type: "boolean"
+            default: false
             name: "returnNew"
             in: "query"
           - 
             required: false
-            description: "Whether to return the old object."
+            description: "Whether to return the old object. Default `false`"
             type: "boolean"
+            default: false
             name: "returnOld"
             in: "query"
           - 
             required: false
-            description: "Whether to return anything in the response body."
+            description: "Whether to return anything in the response body. Default `false`"
             type: "boolean"
+            default: false
             name: "silent"
+            in: "query"
+          - 
+            required: false
+            description: "Whether to ignore a revision match before update. Default `true`"
+            type: "boolean"
+            default: true
+            name: "ignoreRevs"
             in: "query"
           - 
             required: false
@@ -178,6 +215,9 @@
                     _key: 
                       type: "string"
                       pattern: "^[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                    _id: 
+                      type: "string"
+                      pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
                     _from: 
                       type: "string"
                       pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
@@ -185,8 +225,6 @@
                       type: "string"
                       pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
                   additionalProperties: true
-                  required: 
-                    - "_key"
                 - 
                   type: "array"
                   minItems: 1
@@ -197,6 +235,9 @@
                         _key: 
                           type: "string"
                           pattern: "^[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                        _id: 
+                          type: "string"
+                          pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
                         _from: 
                           type: "string"
                           pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
@@ -204,20 +245,43 @@
                           type: "string"
                           pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
                       additionalProperties: true
-                      required: 
-                        - "_key"
             name: "body"
             in: "body"
         description: "Replaces an existing document or documents and updates the tracking index."
         summary: "Replace a document or documents (vertex or edge)."
-        tags: []
+        tags: 
+          - "Document"
         consumes: 
           - "application/json"
         responses: 
           200: 
             schema: 
               type: "string"
-            description: "The replace call succeeded."
+            description: "The replace call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully replaced."
+          400: 
+            schema: 
+              type: "object"
+              properties: 
+                error: 
+                  enum: 
+                    - true
+                  type: 
+                    - "array"
+                    - "boolean"
+                    - "number"
+                    - "object"
+                    - "string"
+                    - "null"
+                errorNum: 
+                  type: "integer"
+                errorMessage: 
+                  type: "string"
+                code: 
+                  type: "integer"
+              additionalProperties: false
+              required: 
+                - "error"
+            description: "Invalid request body/params. Response body contains the error details."
           404: 
             schema: 
               type: "object"
@@ -241,8 +305,8 @@
               additionalProperties: false
               required: 
                 - "error"
-            description: "The collection/document specified does not exist."
-          500: 
+            description: "The specified collection does not exist."
+          412: 
             schema: 
               type: "object"
               properties: 
@@ -265,7 +329,31 @@
               additionalProperties: false
               required: 
                 - "error"
-            description: "The transaction failed."
+            description: "One or more documents could not be replaced (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body."
+          500: 
+            description: "Default error response."
+            schema: 
+              type: "object"
+              properties: 
+                error: 
+                  enum: 
+                    - true
+                  type: 
+                    - "array"
+                    - "boolean"
+                    - "number"
+                    - "object"
+                    - "string"
+                    - "null"
+                errorNum: 
+                  type: "integer"
+                errorMessage: 
+                  type: "string"
+                code: 
+                  type: "integer"
+              additionalProperties: false
+              required: 
+                - "error"
         operationId: "replace"
       delete: 
         produces: 
@@ -279,15 +367,24 @@
             in: "path"
           - 
             required: false
-            description: "Whether to return the old object."
+            description: "Whether to return the old object. Default `false`"
             type: "boolean"
+            default: false
             name: "returnOld"
             in: "query"
           - 
             required: false
-            description: "Whether to return anything in the response body."
+            description: "Whether to return anything in the response body. Default `false`"
             type: "boolean"
+            default: false
             name: "silent"
+            in: "query"
+          - 
+            required: false
+            description: "Whether to ignore a revision match before delete. Default `true`"
+            type: "boolean"
+            default: true
+            name: "ignoreRevs"
             in: "query"
           - 
             required: false
@@ -300,9 +397,10 @@
                     _key: 
                       type: "string"
                       pattern: "^[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                    _id: 
+                      type: "string"
+                      pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
                   additionalProperties: true
-                  required: 
-                    - "_key"
                 - 
                   type: "array"
                   minItems: 1
@@ -313,21 +411,47 @@
                         _key: 
                           type: "string"
                           pattern: "^[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                        _id: 
+                          type: "string"
+                          pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
                       additionalProperties: true
-                      required: 
-                        - "_key"
             name: "body"
             in: "body"
         description: "Removes an existing document or documents and updates the tracking index."
         summary: "Remove a document or documents (vertex or edge)."
-        tags: []
+        tags: 
+          - "Document"
         consumes: 
           - "application/json"
         responses: 
           200: 
             schema: 
               type: "string"
-            description: "The replace call succeeded."
+            description: "The remove call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully removed."
+          400: 
+            schema: 
+              type: "object"
+              properties: 
+                error: 
+                  enum: 
+                    - true
+                  type: 
+                    - "array"
+                    - "boolean"
+                    - "number"
+                    - "object"
+                    - "string"
+                    - "null"
+                errorNum: 
+                  type: "integer"
+                errorMessage: 
+                  type: "string"
+                code: 
+                  type: "integer"
+              additionalProperties: false
+              required: 
+                - "error"
+            description: "Invalid request body/params. Response body contains the error details."
           404: 
             schema: 
               type: "object"
@@ -351,8 +475,8 @@
               additionalProperties: false
               required: 
                 - "error"
-            description: "The collection/document specified does not exist."
-          500: 
+            description: "The specified collection does not exist."
+          412: 
             schema: 
               type: "object"
               properties: 
@@ -375,8 +499,235 @@
               additionalProperties: false
               required: 
                 - "error"
-            description: "The transaction failed."
+            description: "One or more documents could not be removed (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body."
+          500: 
+            description: "Default error response."
+            schema: 
+              type: "object"
+              properties: 
+                error: 
+                  enum: 
+                    - true
+                  type: 
+                    - "array"
+                    - "boolean"
+                    - "number"
+                    - "object"
+                    - "string"
+                    - "null"
+                errorNum: 
+                  type: "integer"
+                errorMessage: 
+                  type: "string"
+                code: 
+                  type: "integer"
+              additionalProperties: false
+              required: 
+                - "error"
         operationId: "remove"
+      patch: 
+        produces: 
+          - "application/json"
+        parameters: 
+          - 
+            required: true
+            description: "The collection into which to replace the document."
+            type: "string"
+            name: "collection"
+            in: "path"
+          - 
+            required: false
+            description: "Whether to return the newly updated object. Default `false`"
+            type: "boolean"
+            default: false
+            name: "returnNew"
+            in: "query"
+          - 
+            required: false
+            description: "Whether to return the old object. Default `false`"
+            type: "boolean"
+            default: false
+            name: "returnOld"
+            in: "query"
+          - 
+            required: false
+            description: "Whether to return anything in the response body. Default `false`"
+            type: "boolean"
+            default: false
+            name: "silent"
+            in: "query"
+          - 
+            required: false
+            description: "Whether to ignore a revision match before update. Default `true`"
+            type: "boolean"
+            default: true
+            name: "ignoreRevs"
+            in: "query"
+          - 
+            required: false
+            description: "Whether to keep keys with null values. Default `true`"
+            type: "boolean"
+            default: true
+            name: "keepNull"
+            in: "query"
+          - 
+            required: false
+            description: "Whether to merge objects instead of replacing them. Default `true`"
+            type: "boolean"
+            default: true
+            name: "mergeObjects"
+            in: "query"
+          - 
+            required: false
+            description: "The JSON object/s to persist."
+            schema: 
+              oneOf: 
+                - 
+                  type: "object"
+                  properties: 
+                    _key: 
+                      type: "string"
+                      pattern: "^[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                    _id: 
+                      type: "string"
+                      pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                    _from: 
+                      type: "string"
+                      pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                    _to: 
+                      type: "string"
+                      pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                  additionalProperties: true
+                - 
+                  type: "array"
+                  minItems: 1
+                  items: 
+                    - 
+                      type: "object"
+                      properties: 
+                        _key: 
+                          type: "string"
+                          pattern: "^[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                        _id: 
+                          type: "string"
+                          pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                        _from: 
+                          type: "string"
+                          pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                        _to: 
+                          type: "string"
+                          pattern: "^[a-zA-Z0-9-_]+\\/[a-zA-Z0-9-_:.@()+,=;$!*'%]+$"
+                      additionalProperties: true
+            name: "body"
+            in: "body"
+        description: "Replaces an existing document or documents and updates the tracking index."
+        summary: "Replace a document or documents (vertex or edge)."
+        tags: 
+          - "Document"
+        consumes: 
+          - "application/json"
+        responses: 
+          200: 
+            schema: 
+              type: "string"
+            description: "The replace call succeeded. For multiple docs, this is returned only if **ALL** documents were successfully replaced."
+          400: 
+            schema: 
+              type: "object"
+              properties: 
+                error: 
+                  enum: 
+                    - true
+                  type: 
+                    - "array"
+                    - "boolean"
+                    - "number"
+                    - "object"
+                    - "string"
+                    - "null"
+                errorNum: 
+                  type: "integer"
+                errorMessage: 
+                  type: "string"
+                code: 
+                  type: "integer"
+              additionalProperties: false
+              required: 
+                - "error"
+            description: "Invalid request body/params. Response body contains the error details."
+          404: 
+            schema: 
+              type: "object"
+              properties: 
+                error: 
+                  enum: 
+                    - true
+                  type: 
+                    - "array"
+                    - "boolean"
+                    - "number"
+                    - "object"
+                    - "string"
+                    - "null"
+                errorNum: 
+                  type: "integer"
+                errorMessage: 
+                  type: "string"
+                code: 
+                  type: "integer"
+              additionalProperties: false
+              required: 
+                - "error"
+            description: "The specified collection does not exist."
+          412: 
+            schema: 
+              type: "object"
+              properties: 
+                error: 
+                  enum: 
+                    - true
+                  type: 
+                    - "array"
+                    - "boolean"
+                    - "number"
+                    - "object"
+                    - "string"
+                    - "null"
+                errorNum: 
+                  type: "integer"
+                errorMessage: 
+                  type: "string"
+                code: 
+                  type: "integer"
+              additionalProperties: false
+              required: 
+                - "error"
+            description: "One or more documents could not be replaced (due to a conflict or some other failed pre-condition). A header X-Arango-Error-Codes is set, which contains a map of the error codes that occurred together with their multiplicities, as in: 1200:17,1205:10 which means that in 17 cases the error 1200 “revision conflict” and in 10 cases the error 1205 “illegal document handle” has happened. The error details are in the response body."
+          500: 
+            description: "Default error response."
+            schema: 
+              type: "object"
+              properties: 
+                error: 
+                  enum: 
+                    - true
+                  type: 
+                    - "array"
+                    - "boolean"
+                    - "number"
+                    - "object"
+                    - "string"
+                    - "null"
+                errorNum: 
+                  type: "integer"
+                errorMessage: 
+                  type: "string"
+                code: 
+                  type: "integer"
+              additionalProperties: false
+              required: 
+                - "error"
+        operationId: "replace"
     /event/log: 
       get: 
         produces: 
@@ -390,7 +741,7 @@
             in: "query"
           - 
             required: false
-            description: "The unix timestamp (sec) until which to return events. Precision: 10μs. Example: since=1547560124.43204"
+            description: "The unix timestamp (sec) until which to return events. Precision: 10μs. Example: until=1547572124.23412"
             type: "number"
             name: "until"
             in: "query"
@@ -408,7 +759,7 @@
             in: "query"
           - 
             required: false
-            description: "The sort order of records in the result set, sorted by \"event.ctime\" or aggregated \"total\". For grouped, non-aggregated results, the sort order works on each group's respective contents. The groups themselves, when present, are always sorted in natural ascending order."
+            description: "The sort order of records in the result set, sorted by `event.ctime` or aggregated `total`."
             type: "string"
             enum: 
               - "asc"
@@ -439,7 +790,8 @@
             in: "query"
         description: "Returns event logs for nodes matching the given path pattern."
         summary: "Get event logs (path param in query)."
-        tags: []
+        tags: 
+          - "Event"
         consumes: []
         responses: 
           200: 
@@ -483,7 +835,7 @@
             in: "query"
           - 
             required: false
-            description: "The unix timestamp (sec) until which to return events. Precision: 10μs. Example: since=1547560124.43204"
+            description: "The unix timestamp (sec) until which to return events. Precision: 10μs. Example: until=1547572124.23412"
             type: "number"
             name: "until"
             in: "query"
@@ -501,7 +853,7 @@
             in: "query"
           - 
             required: false
-            description: "The sort order of records in the result set, sorted by \"event.ctime\" or aggregated \"total\". For grouped, non-aggregated results, the sort order works on each group's respective contents. The groups themselves, when present, are always sorted in natural ascending order."
+            description: "The sort order of records in the result set, sorted by `event.ctime` or aggregated `total`."
             type: "string"
             enum: 
               - "asc"
@@ -526,7 +878,7 @@
             in: "query"
           - 
             required: false
-            description: "The path pattern to pick nodes whose logs should be returned."
+            description: "The path pattern to pick nodes whose logs should be returned.  (e.g. `{\"path\": \"/c/*raw_data*\"}`)"
             schema: 
               type: "object"
               properties: 
@@ -554,7 +906,8 @@
             in: "body"
         description: "Returns event logs for nodes matching the given path pattern."
         summary: "Get event logs (path param in body)."
-        tags: []
+        tags: 
+          - "Event"
         consumes: 
           - "application/json"
         responses: 
