@@ -4,6 +4,7 @@
 
 * [![Join the chat at https://gitter.im/evstore/community](https://badges.gitter.im/evstore/community.svg)](https://gitter.im/evstore/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 * [DM me on Slack](https://arangodb-community.slack.com/messages/@UFAJR326R)
+* Mail me (email link in Github profile)
 
 #### Dev Metrics
 
@@ -20,9 +21,9 @@
 [![js-standard-style](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com)
 [![Built with Grunt](https://gruntjs.com/cdn/builtwith.svg)](https://gruntjs.com/)
 
-## Introduction
+---
 
-Thanks for taking the time to help improve _evstore_!
+## Introduction
 
 This document contains dev setup instructions and contribution guidelines that will get you started. These may change over time. Feel free to suggest improvements through a PR or in any of the comm channels listed at the top of this page.
 
