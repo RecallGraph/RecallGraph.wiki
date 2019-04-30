@@ -7,7 +7,7 @@
 
 #### Dev Metrics
 
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=adityamukho_evstore&metric=coverage)](https://sonarcloud.io/component_measures?id=adityamukho_evstore&metric=Coverage)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=adityamukho_evstore&metric=coverage)](https://sonarcloud.io/component_measures?id=adityamukho_evstore&metric=coverage)
 [![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=adityamukho_evstore&metric=ncloc)](https://sonarcloud.io/dashboard?id=adityamukho_evstore&metric=ncloc)
 [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=adityamukho_evstore&metric=bugs)](https://sonarcloud.io/dashboard?id=adityamukho_evstore&metric=bugs)
 [![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=adityamukho_evstore&metric=code_smells)](https://sonarcloud.io/dashboard?id=adityamukho_evstore&metric=code_smells)
