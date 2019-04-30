@@ -1,4 +1,4 @@
-# Contributing to _evstore_
+# [W.I.P] Contributing to _evstore_
 
 #### Community
 
@@ -20,3 +20,6 @@
 Thanks for taking the time to help improve _evstore_!
 
 This document contains dev setup instructions and contribution guidelines that will get you started. These may change over time. Feel free to suggest improvements through a PR or in any of the comm channels listed at the top of this page.
+
+---
+[W.I.P]
