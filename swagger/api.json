@@ -1,6 +1,6 @@
 {
 	"swagger": "2.0",
-	"basePath": "/_db/evstore/evstore",
+	"basePath": "/_db/civicgraph/civicgraph",
 	"paths": {
 		"/document/{collection}": {
 			"post": {
@@ -1280,7 +1280,7 @@
 		}
 	},
 	"info": {
-		"title": "evstore",
+		"title": "CivicGraph",
 		"description": "A git-inspired event store for ArangoDB (Foxx microservice)",
 		"version": "0.0.1",
 		"license": {
