@@ -1,6 +1,6 @@
 ---
   swagger: "2.0"
-  basePath: "/_db/civicgraph/civicgraph"
+  basePath: "/_db/CivicGraph/CivicGraph"
   paths:
     /document/{collection}:
       post:
