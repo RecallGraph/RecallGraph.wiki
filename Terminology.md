@@ -55,7 +55,7 @@ A pattern used to select a particular scope to scan. These are defined as follow
 1. `/n/<brace pattern>` - **Node Brace**. A path that starts with `/n/` followed by a valid [brace pattern](#Brace-Pattern). This is essentially the [Node-Brace Scope](#Node-Brace-Scope). This is much faster than a node-glob scan, and should be the preferred document selection pattern wherever possible.
 
 # Filter
-In many queries that the _RecallGraph_ API supports, filters can be applied to restrict the results that are returned. These filters are classified according to whether they apply within a running DB query, or are applied during post-processing steps on the query results (defined the service code, running in a V8 context).
+In many queries that the _RecallGraph_ API supports, filters can be applied to restrict the results that are returned. These filters are classified according to whether they apply within a running DB query, or during post-processing steps on the query results (defined in the service code, running in a V8 context).
  
 ## Pre-Filter
 A pre-filter is a filter that is applied at the time of running a DB query.
@@ -63,7 +63,7 @@ A pre-filter is a filter that is applied at the time of running a DB query.
 Pre-filters supported by _RecallGraph_ include the [path](#Path) parameter and the time interval bounds that several API endpoints accept.
 
 ## Post-Filter
-Once a query returns some results, a post-filter can be applied on them to further limit the number of matching results that are returned. These filters are executed within service code executed in a V8 context.
+Once a query returns some results, a post-filter can be applied on them to further restrict the number of matching results that are returned. These filters are executed within service code executed in a V8 context.
 
 The only type of post-filter supported by _RecallGraph_ is a string containing any Javascript-like expression that is supported by [jsep](http://jsep.from.so/), with a few extensions defined below.
 
