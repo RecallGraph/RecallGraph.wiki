@@ -1,9 +1,9 @@
-Welcome to the _evstore_ wiki!
+Welcome to the _RecallGraph_ wiki!
 
 Please see the project [README](../../RecallGraph/blob/master/README.md) for a quick primer.
 
-# What are Graph Datastores?
-## Introduction
+# Introduction
+## What are Graph Datastores?
 Graph databases have become ubiquitous over the years due to their incredible representational and querying capabilities, when it comes to highly interconnected data. Wherever data has an inherent networked structure, graph databases fare better at storing and querying that data than other NoSQL databases as well as relational databases, because they naturally persist the underlying connected structure. This allows for traversal semantics in declarative graph query languages, and also, better performance than SQL - especially for deep traversals. Additionally, they often help unravel emergent network topologies in legacy data, that had not previously been mined for such structures. At the very least, they make the process a lot less tedious.
 
 ## Graph vs Relational Databases
