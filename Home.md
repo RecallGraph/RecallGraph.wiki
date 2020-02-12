@@ -1,6 +1,6 @@
 Welcome to the _RecallGraph_ wiki!
 
-Please see the project [README](../../RecallGraph/blob/master/README.md) for a quick primer.
+Please see the project [README](https://github.com/RecallGraph/RecallGraph/blob/master/README.md) for a quick primer.
 
 # Introduction
 ## What are Graph Datastores?
