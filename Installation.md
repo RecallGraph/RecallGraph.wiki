@@ -12,6 +12,7 @@ RecallGraph installs like any other _Foxx Microservice_ inside a database, on an
 1. Assuming the database created in step 1 above is called `rgtest` and the admin user for that database is `rguser` having password `rgpasswd`, define a server endpoint for _Foxx CLI_:
 
     `foxx server set local-rgtest http://localhost:8529 -D rgtest -u rguser -P`
+    
     Enter `rgpasswd` at the prompt and press _Enter_ to finish the server definition step.
 1. Clone this repository:
 
@@ -25,6 +26,7 @@ RecallGraph installs like any other _Foxx Microservice_ inside a database, on an
     ARANGO_SERVER=local-rgtest
     EVSTORE_MOUNT_POINT=/recall
     ```
+   
    The mounted service will be available at `http://localhost:8529/_db/rgtest/recall` after the installation is complete.
 1. Install the service:
 
