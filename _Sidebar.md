@@ -1,4 +1,4 @@
 # Contents
 * [Home]()
-* [Installation]()
-* [API]()
+* [Installation](Installation)
+* [API](API)
