@@ -55,7 +55,7 @@ A pattern used to select a particular scope to scan. These are defined as follow
 1. `/n/<brace pattern>` - **Node Brace**. A path that starts with `/n/` followed by a valid [brace pattern](#Brace-Pattern). This is essentially the [Node-Brace Scope](#Node-Brace-Scope). This is much faster than a node-glob scan, and should be the preferred document selection pattern wherever possible.
 
 # Filter
-In many queries that the _RecallGraph_ API supports, filters can be applied to restrict the results that are returned. These filters are classified according to whether they are during a running DB query, or during post-processing steps applied on the query results (defined the service code, running in a V8 context).
+In many queries that the _RecallGraph_ API supports, filters can be applied to restrict the results that are returned. These filters are classified according to whether they apply within a running DB query, or are applied during post-processing steps on the query results (defined the service code, running in a V8 context).
  
 ## Pre-Filter
 A pre-filter is a filter that is applied at the time of running a DB query.
