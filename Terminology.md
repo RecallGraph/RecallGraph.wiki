@@ -35,24 +35,23 @@ Many of _RecallGraph_'s queries are executed within the confines of a _scope_. A
 This is essentially an unrestricted scope, i.e. it allows the entire database to be scanned during the query (barring _RecallGraph_'s own service collections).
 
 ## Graph Scope
-This scope restricts the query to only look within the collections that belong to one or more (named) graphs whose names match a specified [glob](#Glob-Pattern) pattern. The pattern is passed as a query parameter.
+This scope restricts the query to only look within the collections that belong to one or more (named) graphs whose names match a specified [glob pattern](#Glob-Pattern). The pattern is passed as a query parameter.
 
 ## Collection Scope
-This scope restricts the query to only look within collections whose names match a specified [glob](#Glob-Pattern) pattern. The pattern is passed as a query parameter.
+This scope restricts the query to only look within collections whose names match a specified [glob pattern](#Glob-Pattern). The pattern is passed as a query parameter.
 
 ## Node-Glob Scope
-This scope restricts the query to only look within those nodes whose `_id` matches a specified [glob](#Glob-Pattern) pattern. The pattern is passed as a query parameter.
+This scope restricts the query to only look within those nodes whose `_id` matches a specified [glob pattern](#Glob-Pattern). The pattern is passed as a query parameter.
 
 ## Node-Brace Scope
-This scope restricts the query to only look within those nodes whose `_id` matches a specified [brace](#Brace-Pattern) pattern. The pattern is passed as a query parameter.
+This scope restricts the query to only look within those nodes whose `_id` matches a specified [brace pattern](#Brace-Pattern). The pattern is passed as a query parameter.
 
 # Path
 A pattern used to select a particular scope to scan. These are defined as follows:
-    1. `/` - **The root path**. This tells the log builder to basically pick everything - the entire database for logging - every user-defined collection and every node (existing and deleted) therein.
-    1. `/g/*` - **Named Graph**. A path that starts with `/g/` followed by a valid selector for named graphs within the database. The selector (`*`) can be any pattern supported by [minimatch](https://realguess.net/2014/07/05/extended-pattern-matching/) (extglob, globstar, brace expansion and any valid combinations thereof).
-    1. `/c/*` - **Collection**. A path that starts with `/c/` followed by a valid selector for collections within the database. The selector (`*`) can be any pattern supported by minimatch.
-    1. `/ng/*` - **Node Glob**. A path that starts with `/ng/` followed by a valid selector for node **ids** within the database. The selector (`*`) can be any pattern supported by minimatch.
-    1. `/n/*` - **Node Brace**. A path that starts with `/n/` followed by a valid selector for node **ids** within the database. The selector (`*`) is restricted to [brace expansion patterns](https://www.npmjs.com/package/brace-expansion) only. This is much faster than a node glob scan, and should be the preferred node selection pattern wherever possible.
-
+1. `/` - **The root path**. This tells the log builder to basically pick everything - the entire database for logging - every user-defined collection and every node (existing and deleted) therein. This is essentially the [Database Scope](#Database-Scope).
+1. `/g/<glob pattern>` - **Named Graph**. A path that starts with `/g/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Graph Scope](#Graph-Scope).
+1. `/c/<glob pattern>` - **Collection**. A path that starts with `/c/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Collection Scope](#Collection-Scope).
+1. `/ng/<glob pattern>` - **Node Glob**. A path that starts with `/ng/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Node-Glob Scope](#Node-Glob-Scope).
+1. `/n/<brace pattern>` - **Node Brace**. A path that starts with `/n/` followed by a valid [brace pattern](#Brace-Pattern). This is essentially the [Node-Brace Scope](#Node-Brace-Scope). This is much faster than a node glob scan, and should be the preferred node selection pattern wherever possible.
 
 # Filter
