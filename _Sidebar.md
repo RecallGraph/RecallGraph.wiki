@@ -1,3 +1,3 @@
 # Contents
 1. [Home](Home)
-2. [API](API)
+1. [API](API)
