@@ -35,23 +35,62 @@ Many of _RecallGraph_'s queries are executed within the confines of a _scope_. A
 This is essentially an unrestricted scope, i.e. it allows the entire database to be scanned during the query (barring _RecallGraph_'s own service collections).
 
 ## Graph Scope
-This scope restricts the query to only look within the collections that belong to one or more (named) graphs whose names match a specified [glob pattern](#Glob-Pattern). The pattern is passed as a query parameter.
+This scope restricts the query to only look within the collections that belong to one or more (named) graphs whose names match a specified [glob pattern](#Glob-Pattern) (barring _RecallGraph_'s own service graphs). The pattern is passed as a query parameter.
 
 ## Collection Scope
-This scope restricts the query to only look within collections whose names match a specified [glob pattern](#Glob-Pattern). The pattern is passed as a query parameter.
+This scope restricts the query to only look within collections whose names match a specified [glob pattern](#Glob-Pattern) (barring _RecallGraph_'s own service collections). The pattern is passed as a query parameter.
 
 ## Node-Glob Scope
-This scope restricts the query to only look within those nodes whose `_id` matches a specified [glob pattern](#Glob-Pattern). The pattern is passed as a query parameter.
+This scope restricts the query to only look within those documents (vertex/edge) whose `_id` matches a specified [glob pattern](#Glob-Pattern) (barring documents within _RecallGraph_'s own service collections). The pattern is passed as a query parameter.
 
 ## Node-Brace Scope
-This scope restricts the query to only look within those nodes whose `_id` matches a specified [brace pattern](#Brace-Pattern). The pattern is passed as a query parameter.
+This scope restricts the query to only look within those documents (vertex/edge) whose `_id` matches a specified [brace pattern](#Brace-Pattern)  (barring documents within _RecallGraph_'s own service collections). The pattern is passed as a query parameter.
 
 # Path
 A pattern used to select a particular scope to scan. These are defined as follows:
-1. `/` - **The root path**. This tells the log builder to basically pick everything - the entire database for logging - every user-defined collection and every node (existing and deleted) therein. This is essentially the [Database Scope](#Database-Scope).
+1. `/` - **The root path**. This tells the log builder to basically pick everything - the entire database for logging - every user-defined collection and every document (vertex/edge) (existing and deleted) therein. This is essentially the [Database Scope](#Database-Scope).
 1. `/g/<glob pattern>` - **Named Graph**. A path that starts with `/g/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Graph Scope](#Graph-Scope).
 1. `/c/<glob pattern>` - **Collection**. A path that starts with `/c/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Collection Scope](#Collection-Scope).
 1. `/ng/<glob pattern>` - **Node Glob**. A path that starts with `/ng/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Node-Glob Scope](#Node-Glob-Scope).
-1. `/n/<brace pattern>` - **Node Brace**. A path that starts with `/n/` followed by a valid [brace pattern](#Brace-Pattern). This is essentially the [Node-Brace Scope](#Node-Brace-Scope). This is much faster than a node glob scan, and should be the preferred node selection pattern wherever possible.
+1. `/n/<brace pattern>` - **Node Brace**. A path that starts with `/n/` followed by a valid [brace pattern](#Brace-Pattern). This is essentially the [Node-Brace Scope](#Node-Brace-Scope). This is much faster than a node-glob scan, and should be the preferred document selection pattern wherever possible.
 
 # Filter
+In many queries that the _RecallGraph_ API supports, filters can be applied to restrict the results that are returned. These filters are classified according to whether they are during a running DB query, or during post-processing steps applied on the query results (defined the service code, running in a V8 context).
+ 
+## Pre-Filter
+A pre-filter is a filter that is applied at the time of running a DB query.
+
+Pre-filters supported by _RecallGraph_ include the [path](#Path) parameter and the time interval bounds that several API endpoints accept.
+
+## Post-Filter
+Once a query returns some results, a post-filter can be applied on them to further limit the number of matching results that are returned. These filters are executed within service code executed in a V8 context.
+
+The only type of post-filter supported by _RecallGraph_ is a string containing any Javascript-like expression that is supported by [jsep](http://jsep.from.so/), with a few extensions defined below.
+
+**Important:** JSEP does not support object literals, only array literals. This may be fixed in a fork, maintained by _RecallGraph_, in the future.
+
+### JSEP Extensions
+#### Operators
+##### Binary Operators
+1. `=~` - **Regex Match**. Filters on a regex pattern. The left operand must [match the regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) given in the right operand for the filter to pass.
+1. `=*` - **Glob Match**. Filters on a [glob pattern](#Glob-Pattern). The left operand must match the glob pattern given in the right operand for the filter to pass.
+1. `in` - **Array Search**. Filters on an array search. The left operand must be present in the array provided in the right operand.
+1. `==, ===` - **Strict Equality**. Filters on strict equality. The left operand must be strictly equal to the right operand. Both `==` and `===` behave identically.
+
+##### Unary Operators
+1. `!<filter>` - **'Not' Filter**. Negates the effect of the provided [filter](#Post-Filter). If _filter_ passes then its negation fails, and vice versa.
+
+#### Functions
+##### Binary Functions
+1. `eq(left, right)` - **SameValueZero Equality**. Filters on [SameValueZero](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero) equality. See https://lodash.com/docs/4.17.15#eq.
+1. `lt(left, right)` - **'Less Than' Comparison**. Filters on strict inequality. The left operand must be strictly less than the right operand. See https://lodash.com/docs/4.17.15#lt.
+1. `gt(left, right)` - **'Greater Than' Comparison**. Filters on strict inequality. The left operand must be strictly greater than the right operand. See https://lodash.com/docs/4.17.15#gt.
+1. `lte(left, right)` - **'Less Than or Equals' Comparison**. Filters on non-strict inequality. The left operand must be less than or equal to the right operand. See https://lodash.com/docs/4.17.15#lte.
+1. `gte(left, right)` - **'Greater Than or Equals' Comparison**. Filters on non-strict inequality. The left operand must be greater than or equal to the right operand. See https://lodash.com/docs/4.17.15#gte.
+1. `in(needle, haystack)` - **Array Search**. Filters on an array search. The _needle_ operand must be present in the array provided in the _haystack_ operand.
+1. `glob(string, pattern)` - **Glob Match**. Filters on a [glob pattern](#Glob-Pattern). The _string_ operand must match the glob pattern given in the _pattern_ operand for the filter to pass.
+1. `regx(string, pattern)` - **Regex Match**. Filters on a regex pattern. The _string_ operand must [match the regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) given in the _pattern_ operand for the filter to pass.
+
+##### Ternary Functions
+1. `all(op, array, value)` - **Array 'All Match'**. Filters on an array 'all match'. Every element `el` in _array_ must satisfy the `op(el, value)` function filter, where _op_ is one of the above [binary function filters](#Binary-Functions).
+1. `any(op, array, value)` - **Array 'Any Match'**. Filters on an array 'any match'. At least one element `el` in _array_ must satisfy the `op(el, value)` function filter, where _op_ is one of the above [binary function filters](#Binary-Functions).
