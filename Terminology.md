@@ -85,14 +85,14 @@ The only type of post-filter supported by _RecallGraph_ is a string containing a
 #### Functions
 ##### Binary Functions
 1. `eq(left, right)` - **SameValueZero Equality**. Filters on [SameValueZero](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero) equality. See https://lodash.com/docs/4.17.15#eq.
-1. `lt(left, right)` - **'Less Than' Comparison**. Filters on strict inequality. The left operand must be strictly less than the right operand. See https://lodash.com/docs/4.17.15#lt.
-1. `gt(left, right)` - **'Greater Than' Comparison**. Filters on strict inequality. The left operand must be strictly greater than the right operand. See https://lodash.com/docs/4.17.15#gt.
-1. `lte(left, right)` - **'Less Than or Equals' Comparison**. Filters on non-strict inequality. The left operand must be less than or equal to the right operand. See https://lodash.com/docs/4.17.15#lte.
-1. `gte(left, right)` - **'Greater Than or Equals' Comparison**. Filters on non-strict inequality. The left operand must be greater than or equal to the right operand. See https://lodash.com/docs/4.17.15#gte.
-1. `in(needle, haystack)` - **Array Search**. Filters on an array search. The _needle_ operand must be present in the array provided in the _haystack_ operand. [SameValueZero](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero) comparison is performed. See https://lodash.com/docs/4.17.15#includes.
-1. `glob(string, pattern)` - **Glob Match**. Filters on a [glob pattern](#Glob-Pattern). The _string_ operand must match the glob pattern given in the _pattern_ operand for the filter to pass.
-1. `regx(string, pattern)` - **Regex Match**. Filters on a regex pattern. The _string_ operand must [match the regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) given in the _pattern_ operand for the filter to pass.
+1. `lt(left, right)` - **'Less Than' Comparison**. Filters on strict inequality. The `left` operand must be strictly less than the `right` operand. See https://lodash.com/docs/4.17.15#lt.
+1. `gt(left, right)` - **'Greater Than' Comparison**. Filters on strict inequality. The `left` operand must be strictly greater than the `right` operand. See https://lodash.com/docs/4.17.15#gt.
+1. `lte(left, right)` - **'Less Than or Equals' Comparison**. Filters on non-strict inequality. The `left` operand must be less than or equal to the `right` operand. See https://lodash.com/docs/4.17.15#lte.
+1. `gte(left, right)` - **'Greater Than or Equals' Comparison**. Filters on non-strict inequality. The `left` operand must be greater than or equal to the `right` operand. See https://lodash.com/docs/4.17.15#gte.
+1. `in(needle, haystack)` - **Array Search**. Filters on an array search. The `needle` operand must be present in the array provided in the `haystack` operand. [SameValueZero](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero) comparison is performed. See https://lodash.com/docs/4.17.15#includes.
+1. `glob(string, pattern)` - **Glob Match**. Filters on a [glob pattern](#Glob-Pattern). The `string` operand must match the glob pattern given in the `pattern` operand for the filter to pass.
+1. `regx(string, pattern)` - **Regex Match**. Filters on a regex pattern. The `string` operand must [match the regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) given in the `pattern` operand for the filter to pass.
 
 ##### Ternary Functions
-1. `all(op, array, value)` - **Array 'All Match'**. Filters on an array 'all match'. Every element `el` in _array_ must satisfy the `op(el, value)` function filter, where _op_ is one of the above [binary function filters](#Binary-Functions).
-1. `any(op, array, value)` - **Array 'Any Match'**. Filters on an array 'any match'. At least one element `el` in _array_ must satisfy the `op(el, value)` function filter, where _op_ is one of the above [binary function filters](#Binary-Functions).
+1. `all(op, array, value)` - **Array 'All Match'**. Filters on an array 'all match'. Every element `el` in `array` must satisfy the `op(el, value)` function filter, where `op` is one of the above [binary function filters](#Binary-Functions).
+1. `any(op, array, value)` - **Array 'Any Match'**. Filters on an array 'any match'. At least one element `el` in `array` must satisfy the `op(el, value)` function filter, where `op` is one of the above [binary function filters](#Binary-Functions).
