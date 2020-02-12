@@ -16,6 +16,10 @@ A reversible delta between two JSON objects, computed using the [JSON Patch (RFC
 ## Command
 A container of a single (forward) [Diff](#Diff) array. This is the storage unit for the difference between two successive [events](#Event) that occur on a single document (vertex/edge). The command also contains a reference to the `_id` of the document whose change it records.
 
+### Special Cases
+1. When a document is first created, its command diff is computed from an empty JSON object (`{}`) to the document's JSON representation.
+1. When a document is deleted, its command diff is computed from the document's last JSON representation to an empty JSON object (`{}`).
+
 ## Snapshot
 After every configurable number of write [events](#Event) on a document, a snapshot of the current state of the document is recorded in its entirety. This can later be used to quickly rebuild a document's state at a particular point in the past, without having to replay all the events starting from the creation of the document upto that instant.
 
@@ -71,14 +75,12 @@ The only type of post-filter supported by _RecallGraph_ is a string containing a
 
 ### JSEP Extensions
 #### Operators
-##### Binary Operators
 1. `=~` - **Regex Match**. Filters on a regex pattern. The left operand must [match the regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) given in the right operand for the filter to pass.
 1. `=*` - **Glob Match**. Filters on a [glob pattern](#Glob-Pattern). The left operand must match the glob pattern given in the right operand for the filter to pass.
-1. `in` - **Array Search**. Filters on an array search. The left operand must be present in the array provided in the right operand.
-1. `==, ===` - **Strict Equality**. Filters on strict equality. The left operand must be strictly equal to the right operand. Both `==` and `===` behave identically.
+1. `in` - **Array Search**. Filters on an array search. The left operand must be present in the array provided in the right operand. [SameValueZero](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero) comparison is performed. See https://lodash.com/docs/4.17.15#includes.
 
-##### Unary Operators
-1. `!<filter>` - **'Not' Filter**. Negates the effect of the provided [filter](#Post-Filter). If _filter_ passes then its negation fails, and vice versa.
+##### Special Handling for `==` and `===`
+`==, ===` - **Strict Equality**. Filters on [strict equality](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness#Strict_equality_using). The left operand must be strictly equal to the right operand. Both `==` and `===` behave identically.
 
 #### Functions
 ##### Binary Functions
@@ -87,7 +89,7 @@ The only type of post-filter supported by _RecallGraph_ is a string containing a
 1. `gt(left, right)` - **'Greater Than' Comparison**. Filters on strict inequality. The left operand must be strictly greater than the right operand. See https://lodash.com/docs/4.17.15#gt.
 1. `lte(left, right)` - **'Less Than or Equals' Comparison**. Filters on non-strict inequality. The left operand must be less than or equal to the right operand. See https://lodash.com/docs/4.17.15#lte.
 1. `gte(left, right)` - **'Greater Than or Equals' Comparison**. Filters on non-strict inequality. The left operand must be greater than or equal to the right operand. See https://lodash.com/docs/4.17.15#gte.
-1. `in(needle, haystack)` - **Array Search**. Filters on an array search. The _needle_ operand must be present in the array provided in the _haystack_ operand.
+1. `in(needle, haystack)` - **Array Search**. Filters on an array search. The _needle_ operand must be present in the array provided in the _haystack_ operand. [SameValueZero](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero) comparison is performed. See https://lodash.com/docs/4.17.15#includes.
 1. `glob(string, pattern)` - **Glob Match**. Filters on a [glob pattern](#Glob-Pattern). The _string_ operand must match the glob pattern given in the _pattern_ operand for the filter to pass.
 1. `regx(string, pattern)` - **Regex Match**. Filters on a regex pattern. The _string_ operand must [match the regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) given in the _pattern_ operand for the filter to pass.
 
