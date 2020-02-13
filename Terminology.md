@@ -1,6 +1,10 @@
 This page contains a glossary of terms defined in the context of _RecallGraph_. Understanding these terms is a prerequisite to following the API docs and using the service effectively.
 
 # Event Log
+In order to keep track of changes to all documents (vertices/edges), _RecallGraph_ maintains a log all write events (create/update/delete) that happen to each document through its interface. This log is built along the lines of the [event sourcing pattern](https://docs.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).
+
+It is comprised of the following components:
+
 ## Event
 An event is a record of a write operation pertaining to a single document (vertex/edge) that takes place through _RecallGraph_'s API. The write operation is one of _create_, _update_, or _delete_. An event object contains information on a number of parameters related to the write op:
 1. The `_id`, `_key` and `_rev` of the document which was written.
@@ -51,7 +55,7 @@ This scope restricts the query to only look within those documents (vertex/edge)
 This scope restricts the query to only look within those documents (vertex/edge) whose `_id` matches a specified [brace pattern](#Brace-Pattern)  (barring documents within _RecallGraph_'s own service collections). The pattern is passed as a query parameter.
 
 # Path
-A pattern used to select a particular scope to scan. These are defined as follows:
+A pattern used to select a particular scope to scan. This is not to be confused with a graph traversal path. In this context, _path_ refers to the UNIX directory-like navigation pointers that the patterns resemble. These are defined as follows:
 1. `/` - **The root path**. This tells the log builder to basically pick everything - the entire database for logging - every user-defined collection and every document (vertex/edge) (existing and deleted) therein. This is essentially the [Database Scope](#Database-Scope).
 1. `/g/<glob pattern>` - **Named Graph**. A path that starts with `/g/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Graph Scope](#Graph-Scope).
 1. `/c/<glob pattern>` - **Collection**. A path that starts with `/c/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Collection Scope](#Collection-Scope).
