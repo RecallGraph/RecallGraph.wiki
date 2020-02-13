@@ -57,7 +57,7 @@ This scope restricts the query to only look within those documents (vertex/edge)
 This scope restricts the query to only look within those documents (vertex/edge) whose `_id` matches a specified [brace pattern](#Brace-Pattern)  (barring documents within _RecallGraph_'s own service collections). The pattern is passed as a query parameter.
 
 # Path
-A pattern used to select a particular scope to scan. This is not to be confused with a graph traversal path. In this context, _path_ refers to the UNIX directory-like navigation pointers that the patterns resemble. These are defined as follows:
+A pattern used to select a particular scope to scan. This is not to be confused with a [graph traversal path](https://www.arangodb.com/docs/stable/aql/graphs-traversals-explained.html). In this context, _path_ refers to the UNIX directory-like navigation pointers that the patterns resemble. These are defined as follows:
 1. `/` - **The root path**. This tells the log builder to basically pick everything - the entire database for logging - every user-defined collection and every document (vertex/edge) (existing and deleted) therein. This is essentially the [Database Scope](#Database-Scope).
 1. `/g/<glob pattern>` - **Named Graph**. A path that starts with `/g/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Graph Scope](#Graph-Scope).
 1. `/c/<glob pattern>` - **Collection**. A path that starts with `/c/` followed by a valid [glob pattern](#Glob-Pattern). This is essentially the [Collection Scope](#Collection-Scope).
@@ -77,14 +77,14 @@ Once a query returns some results, a post-filter can be applied on them to furth
 
 The only type of post-filter supported by _RecallGraph_ is a string containing any Javascript-like expression that is supported by [jsep](http://jsep.from.so/), with a few extensions defined below.
 
-**Important:** JSEP does not support object literals, only array literals. This may be fixed in a fork, maintained by _RecallGraph_, in the future.
+**Important:** _jsep_ does not support object literals, only array literals. This may be fixed in a fork, maintained by _RecallGraph_, in the future.
 
-### JSEP Extensions
+### _jsep_ Extensions
 #### Operators
 1. `=~` - **Regex Match**. Filters on a regex pattern. The left operand must [match the regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) given in the right operand for the filter to pass.
 1. `=*` - **Glob Match**. Filters on a [glob pattern](#Glob-Pattern). The left operand must match the glob pattern given in the right operand for the filter to pass.
-1. `in` - **Array Search**. Filters on an array search. The left operand must be present in the array provided in the right operand. **Deep comparison** is performed for each element of the right against the left operand.
-1. `**` - **Exponentiation**. Returns the left operand raised to the power right operand
+1. `in` - **Array Search**. Filters on an array search. The left operand must be present in the array provided in the right operand. **Deep comparison** is performed for each element of the right operand against the left operand.
+1. `**` - **Exponentiation**. Returns the left operand raised to the power right operand.
 
 ##### Special Handling for `==`, `===`, `!=` and `!==`
 1. `==, ===` - **Deep Equality**. Filters on deep equality. The left operand must be **deeply equal** to the right operand. Both `==` and `===` behave identically.
@@ -109,4 +109,4 @@ The only type of post-filter supported by _RecallGraph_ is a string containing a
 ##### Experimental - Special Handling for `Math.*`
 All exposed properties and methods of the built-in [Math](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math) object are correctly recognized and processed.
 
-A consequent caveat is that any fields (top-level or nested) of the same name will **NOT** be processed normally. This behaviour is experimental, and subject to change in future versions.
+A consequent caveat is that in intermediate result array, any object with field/s (top-level or nested) having the name `Math` will **NOT** be processed normally. This behaviour is experimental, and subject to change in future versions.
