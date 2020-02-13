@@ -1,7 +1,7 @@
 This page contains a glossary of terms defined in the context of _RecallGraph_. Understanding these terms is a prerequisite to following the API docs and using the service effectively.
 
 # Event Log
-In order to keep track of changes to all documents (vertices/edges), _RecallGraph_ maintains a log all write events (create/update/delete) that happen to each document through its interface. This log is built along the lines of the [event sourcing pattern](https://docs.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).
+In order to keep track of changes to all documents (vertices/edges), _RecallGraph_ maintains a log of all write events (create/update/delete) that occur on each document through its interface. This log is built along the lines of the [event sourcing pattern](https://docs.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).
 
 It is comprised of the following components:
 
