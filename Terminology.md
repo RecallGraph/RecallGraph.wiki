@@ -77,22 +77,30 @@ The only type of post-filter supported by _RecallGraph_ is a string containing a
 #### Operators
 1. `=~` - **Regex Match**. Filters on a regex pattern. The left operand must [match the regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) given in the right operand for the filter to pass.
 1. `=*` - **Glob Match**. Filters on a [glob pattern](#Glob-Pattern). The left operand must match the glob pattern given in the right operand for the filter to pass.
-1. `in` - **Array Search**. Filters on an array search. The left operand must be present in the array provided in the right operand. [SameValueZero](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero) comparison is performed. See https://lodash.com/docs/4.17.15#includes.
+1. `in` - **Array Search**. Filters on an array search. The left operand must be present in the array provided in the right operand. **Deep comparison** is performed for each element of the right against the left operand.
+1. `**` - **Exponentiation**. Returns the left operand raised to the power right operand
 
-##### Special Handling for `==` and `===`
-`==, ===` - **Strict Equality**. Filters on [strict equality](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness#Strict_equality_using). The left operand must be strictly equal to the right operand. Both `==` and `===` behave identically.
+##### Special Handling for `==`, `===`, `!=` and `!==`
+1. `==, ===` - **Deep Equality**. Filters on deep equality. The left operand must be **deeply equal** to the right operand. Both `==` and `===` behave identically.
+1. `!=, !==` - **Deep Inequality**. Filters on deep inequality. The left operand must **NOT** be **deeply equal** to the right operand. Both `!=` and `!==` behave identically.
 
 #### Functions
 ##### Binary Functions
-1. `eq(left, right)` - **SameValueZero Equality**. Filters on [SameValueZero](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero) equality. See https://lodash.com/docs/4.17.15#eq.
+1. `eq(left, right)` - **Deep Equality**. Filters on deep equality. See https://lodash.com/docs/4.17.15#isEqual.
 1. `lt(left, right)` - **'Less Than' Comparison**. Filters on strict inequality. The `left` operand must be strictly less than the `right` operand. See https://lodash.com/docs/4.17.15#lt.
 1. `gt(left, right)` - **'Greater Than' Comparison**. Filters on strict inequality. The `left` operand must be strictly greater than the `right` operand. See https://lodash.com/docs/4.17.15#gt.
 1. `lte(left, right)` - **'Less Than or Equals' Comparison**. Filters on non-strict inequality. The `left` operand must be less than or equal to the `right` operand. See https://lodash.com/docs/4.17.15#lte.
 1. `gte(left, right)` - **'Greater Than or Equals' Comparison**. Filters on non-strict inequality. The `left` operand must be greater than or equal to the `right` operand. See https://lodash.com/docs/4.17.15#gte.
-1. `in(needle, haystack)` - **Array Search**. Filters on an array search. The `needle` operand must be present in the array provided in the `haystack` operand. [SameValueZero](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero) comparison is performed. See https://lodash.com/docs/4.17.15#includes.
+1. `typeof(val)` - **Type Identifier**. Returns the type of `val` as per the specification defined at [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof).
+1. `in(needle, haystack)` - **Array Search**. Filters on an array search. The `needle` operand must be present in the array provided in the `haystack` operand. **Deep comparison** is performed for each element of `haystack` against `needle`.
 1. `glob(string, pattern)` - **Glob Match**. Filters on a [glob pattern](#Glob-Pattern). The `string` operand must match the glob pattern given in the `pattern` operand for the filter to pass.
 1. `regx(string, pattern)` - **Regex Match**. Filters on a regex pattern. The `string` operand must [match the regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) given in the `pattern` operand for the filter to pass.
 
 ##### Ternary Functions
 1. `all(op, array, value)` - **Array 'All Match'**. Filters on an array 'all match'. Every element `el` in `array` must satisfy the `op(el, value)` function filter, where `op` is one of the above [binary function filters](#Binary-Functions).
 1. `any(op, array, value)` - **Array 'Any Match'**. Filters on an array 'any match'. At least one element `el` in `array` must satisfy the `op(el, value)` function filter, where `op` is one of the above [binary function filters](#Binary-Functions).
+
+##### Experimental - Special Handling for `Math.*`
+All exposed properties and methods of the built-in [Math](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math) object are correctly recognized and processed.
+
+A consequent caveat is that any fields (top-level or nested) of the same name will **NOT** be processed normally. This behaviour is experimental, and subject to change in future versions.
