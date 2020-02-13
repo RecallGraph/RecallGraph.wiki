@@ -30,6 +30,8 @@ After every configurable number of write [events](#Event) on a document, a snaps
 Instead, if a nearby snapshot is found (before or after the instant), it can be used as a starting point from where to replay the events, thus saving some computation time. In case the snapshot is in the future w.r.t. the instant asked for, the events are replayed in reverse chronological order, with their corresponding [diffs](#Diff) being first reversed before being applied.
 
 # Patterns
+Pattern strings are used in several places throughout the API to match against a set of resources. Other than the commonplace [regex pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), _RecallGraph_'s API heavily relies on two other patterns:
+
 ## Glob Pattern
 A string containing a pattern that is accepted by [minimatch](https://realguess.net/2014/07/05/extended-pattern-matching/) (extglob, globstar, brace expansion and any valid combinations thereof).
 
