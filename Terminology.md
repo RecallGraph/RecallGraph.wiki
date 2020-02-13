@@ -109,4 +109,4 @@ The only type of post-filter supported by _RecallGraph_ is a string containing a
 ##### Experimental - Special Handling for `Math.*`
 All exposed properties and methods of the built-in [Math](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math) object are correctly recognized and processed.
 
-A consequent caveat is that in intermediate result array, any object with field/s (top-level or nested) having the name `Math` will **NOT** be processed normally. This behaviour is experimental, and subject to change in future versions.
+A consequent caveat is that in the intermediate result array (the DB query results), any object with field/s (top-level or nested) having the name `Math` will **NOT** be processed normally. This behaviour is experimental, and subject to change in future versions.
