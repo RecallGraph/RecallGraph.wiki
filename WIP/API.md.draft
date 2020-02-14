@@ -144,8 +144,8 @@ Four parameters are especially important as they dictate the scope of documents 
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| since | query | The unix timestamp (sec) starting from which to return events. Precision: 10μs. Example: since=1547560124.43204 | No | number |
-| until | query | The unix timestamp (sec) until which to return events. Precision: 10μs. Example: until=1547572124.23412 | No | number |
+| since | query | The unix timestamp (sec) starting from which to return events. Precision: 0.1μs. Example: since=1547560124.43204 | No | number |
+| until | query | The unix timestamp (sec) until which to return events. Precision: 0.1μs. Example: until=1547572124.23412 | No | number |
 | skip | query | The number records to skip/omit from the result set, starting from the first. Falsey or missing implies none. | No | integer |
 | limit | query | The number records to keep in the result set, starting from "skip"/0. Falsey or missing implies all. | No | integer |
 | sortType | query | The sort order of records in the result set, sorted by `event.ctime` or aggregated `total`. | No | string |
@@ -169,8 +169,8 @@ Four parameters are especially important as they dictate the scope of documents 
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| since | query | The unix timestamp (sec) starting from which to return events. Precision: 10μs. Example: since=1547560124.43204 | No | number |
-| until | query | The unix timestamp (sec) until which to return events. Precision: 10μs. Example: until=1547572124.23412 | No | number |
+| since | query | The unix timestamp (sec) starting from which to return events. Precision: 0.1μs. Example: since=1547560124.43204 | No | number |
+| until | query | The unix timestamp (sec) until which to return events. Precision: 0.1μs. Example: until=1547572124.23412 | No | number |
 | skip | query | The number records to skip/omit from the result set, starting from the first. Falsey or missing implies none. | No | integer |
 | limit | query | The number records to keep in the result set, starting from "skip"/0. Falsey or missing implies all. | No | integer |
 | sortType | query | The sort order of records in the result set, sorted by `event.ctime` or aggregated `total`. | No | string |

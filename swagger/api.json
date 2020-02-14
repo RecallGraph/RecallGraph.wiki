@@ -1008,14 +1008,14 @@
 				"parameters": [
 					{
 						"required": false,
-						"description": "The unix timestamp (sec) starting from which to return events. Precision: 10μs. Example: since=1547560124.43204",
+						"description": "The unix timestamp (sec) starting from which to return events. Precision: 0.1μs. Example: since=1547560124.43204",
 						"type": "number",
 						"name": "since",
 						"in": "query"
 					},
 					{
 						"required": false,
-						"description": "The unix timestamp (sec) until which to return events. Precision: 10μs. Example: until=1547572124.23412",
+						"description": "The unix timestamp (sec) until which to return events. Precision: 0.1μs. Example: until=1547572124.23412",
 						"type": "number",
 						"name": "until",
 						"in": "query"
@@ -1129,14 +1129,14 @@
 				"parameters": [
 					{
 						"required": false,
-						"description": "The unix timestamp (sec) starting from which to return events. Precision: 10μs. Example: since=1547560124.43204",
+						"description": "The unix timestamp (sec) starting from which to return events. Precision: 0.1μs. Example: since=1547560124.43204",
 						"type": "number",
 						"name": "since",
 						"in": "query"
 					},
 					{
 						"required": false,
-						"description": "The unix timestamp (sec) until which to return events. Precision: 10μs. Example: until=1547572124.23412",
+						"description": "The unix timestamp (sec) until which to return events. Precision: 0.1μs. Example: until=1547572124.23412",
 						"type": "number",
 						"name": "until",
 						"in": "query"
