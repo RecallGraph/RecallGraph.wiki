@@ -18,7 +18,7 @@ An event is a record of a write operation pertaining to a single document (verte
 A reversible delta between two JSON objects, computed using the [JSON Patch (RFC6902)](https://tools.ietf.org/html/rfc6902) standard. This delta itself is represented as a JSON array of objects. For more information on its schema/format, refer to the aforementioned link.
 
 ## Command
-A container of a single (forward) [Diff](#Diff) array. This is the storage unit for the difference between two successive [events](#Event) that occur on a single document (vertex/edge). The command also contains a reference to the `_id` of the document whose change it records.
+A container for a single (forward) [Diff](#Diff) array. This is the storage unit for the difference between two successive [events](#Event) that occur on a single document (vertex/edge). The command also contains a reference to the `_id` of the document whose change it records. Every event is associated with a corresponding command that records the changes caused by that event.
 
 ### Special Cases
 1. When a document is first created, its command diff is computed from an empty JSON object (`{}`) to the document's JSON representation.
