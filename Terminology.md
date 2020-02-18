@@ -9,7 +9,7 @@ It is comprised of the following components:
 An event is a record of a write operation pertaining to a single document (vertex/edge) that takes place through _RecallGraph_'s API. The write operation is one of _create_, _update_, or _delete_. An event object contains information on a number of parameters related to the write op:
 1. The `_id`, `_key` and `_rev` of the document which was written.
 1. The _type_ of event - one of `created`, `updated` or `deleted`.
-1. The UNIX timestamp (in seconds) of the instant when the write happened. This is also referred to as the **transaction time**. Decimal precision - 5 decimal points, ie., 0.1μs.
+1. The UNIX timestamp (in seconds) of the instant when the write happened. This is also referred to as the **transaction time**. Decimal precision - 7 decimal points, ie., 0.1μs.
 1. The sequence number of the write operation - this tracks the number of times this document was written, including creates, updates and deletes.
 1. Distance from last [snapshot](#Snapshot).
 1. Distance to next [snapshot](#Snapshot) (which may or may not exist yet).
