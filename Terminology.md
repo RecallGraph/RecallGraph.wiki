@@ -72,7 +72,7 @@ A pre-filter is a filter that is applied at the time of running a DB query.
 
 Pre-filters supported by _RecallGraph_ include the [path](#Path) parameter and the time interval bounds that several API endpoints accept.
 
-## Post-Filter
+## Post-Filter (EXPERIMENTAL)
 Once a query returns some results, a post-filter can be applied on them to further restrict the number of matching results that are returned. These filters are executed within service code executed in a V8 context.
 
 The only type of post-filter supported by _RecallGraph_ is a string containing any Javascript-like expression that is supported by [jsep](http://jsep.from.so/), with a few extensions defined below.
