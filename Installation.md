@@ -1,1 +1,5 @@
-Installation instructions have moved to the new documentation website: https://docs.recallgraph.tech/getting-started/installation
+# This page has moved
+
+Find installation instructions at the new documentation website:
+
+https://docs.recallgraph.tech/getting-started/installation
